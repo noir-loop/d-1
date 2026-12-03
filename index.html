@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Suppress Vite dev server WebSocket disconnect noise in preview iframe
+      window.addEventListener('unhandledrejection', function (event) {
+        if (
+          event.reason &&
+          (String(event.reason?.message || event.reason).includes('WebSocket') ||
+           String(event.reason?.message || event.reason).includes('closed without opened'))
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      });
+      window.addEventListener('error', function (event) {
+        if (
+          String(event.message || '').includes('WebSocket') ||
+          String(event.filename || '').includes('@vite/client')
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://*.unsplash.com blob:; connect-src 'self' https://* ws://localhost:* ws://127.0.0.1:*;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <title>Diazi French Fries Co.</title>
+    <meta name="description" content="Mobile QR landing page for Diazi French Fries Co. featuring MacD-style 3-step fries customization, speciality toasties, fully loaded fries, and cold coffee & frappes." />
+    <meta property="og:title" content="Diazi French Fries Co." />
+    <meta property="og:description" content="Mobile QR landing page for Diazi French Fries Co. featuring MacD-style 3-step fries customization, speciality toasties, fully loaded fries, and cold coffee & frappes." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

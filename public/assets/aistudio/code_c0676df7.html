@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>DIAZI French Fries Co. — Link Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            red: "#DC2626",
+            "red-deep": "#991B1B",
+            "red-crimson": "#7F1D1D",
+            "red-bright": "#EF4444",
+            yellow: "#FBBF24",
+            "yellow-warm": "#F59E0B",
+            "yellow-light": "#FFFDF0",
+            "yellow-cream": "#FEF3C7",
+            "yellow-deep": "#D97706"
+          }
+        },
+        fontFamily: {
+          headline: ["Epilogue", "sans-serif"],
+          body: ["Plus Jakarta Sans", "sans-serif"]
+        },
+        borderRadius: {
+          DEFAULT: "1rem",
+          lg: "2rem",
+          xl: "3rem",
+          full: "9999px"
+        }
+      }
+    }
+  };
+</script>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      }
+      .pt-safe {
+        padding-top: max(1.5rem, env(safe-area-inset-top));
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Falling Fries & Treats Snow Animation */
+    @keyframes fallSnow {
+      0% {
+        transform: translateY(-8vh) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(25px);
+        opacity: 0;
+      }
+    }
+
+    .snowflake-item {
+      position: absolute;
+      top: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      animation-name: fallSnow;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 2px 6px rgba(220, 38, 38, 0.25));
+    }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+</style>
+<style>
+/* High-fidelity custom animations and micro-interactions */
+@keyframes logoEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(-14px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tagPulseGlow {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35), 0 0 0 0 rgba(245, 158, 11, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.55), 0 0 16px 2px rgba(251, 191, 36, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes slideDownIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cascadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmerGlow {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-1.5deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.8));
+  }
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(105vh) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Stagger & interaction helper classes */
+.anim-logo {
+  animation: logoEntrance 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.anim-tag {
+  animation: tagPulseGlow 3s ease-in-out infinite;
+}
+
+.anim-hours {
+  animation: slideDownIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+}
+
+.anim-btn-1 {
+  animation: cascadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
+}
+.anim-btn-2 {
+  animation: cascadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+}
+.anim-btn-3 {
+  animation: cascadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
+}
+
+.anim-card-1 {
+  animation: cascadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+}
+.anim-card-2 {
+  animation: cascadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.58s backwards;
+}
+.anim-card-3 {
+  animation: cascadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.66s backwards;
+}
+.anim-card-4 {
+  animation: cascadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.74s backwards;
+}
+
+.mascot-float {
+  animation: floatBob 3.4s ease-in-out infinite;
+}
+
+.star-shimmer:nth-child(1) { animation: starTwinkle 2.2s infinite ease-in-out 0.0s; }
+.star-shimmer:nth-child(2) { animation: starTwinkle 2.2s infinite ease-in-out 0.2s; }
+.star-shimmer:nth-child(3) { animation: starTwinkle 2.2s infinite ease-in-out 0.4s; }
+.star-shimmer:nth-child(4) { animation: starTwinkle 2.2s infinite ease-in-out 0.6s; }
+.star-shimmer:nth-child(5) { animation: starTwinkle 2.2s infinite ease-in-out 0.8s; }
+
+.cta-shimmer-bg {
+  background: linear-trans;
+  background-size: 200% auto;
+  position: relative;
+  overflow: hidden;
+}
+.cta-shimmer-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.4), transparent);
+  transform: skewX(-20deg);
+  animation: shimmerGlow 3.5s infinite;
+}
+
+.ambient-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: bubbleFloat linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style></head>
+<body class="bg-gradient-to-b from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A] text-brand-red-deep font-body antialiased relative selection:bg-brand-red selection:text-white">
+<!-- Warm Golden Yellow & Vivid Sunburst Red Glows in Background (strictly NO black/dark) -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[480px] h-[480px] bg-amber-300/40 rounded-full blur-[100px]"></div>
+<div class="absolute top-1/4 -left-20 w-80 h-80 bg-red-400/25 rounded-full blur-[90px]"></div>
+<div class="absolute bottom-24 -right-20 w-88 h-88 bg-yellow-400/35 rounded-full blur-[100px]"></div>
+<div class="absolute top-2/3 left-1/4 w-72 h-72 bg-red-500/20 rounded-full blur-[110px]"></div>
+<!-- Ambient drifting golden bubbles / crisp sparkle particles -->
+<div class="ambient-bubble w-6 h-6 bg-yellow-300/50 blur-[2px]" style="left: 12%; animation-duration: 14s; animation-delay: 1s;"></div>
+<div class="ambient-bubble w-10 h-10 bg-amber-300/40 blur-[3px]" style="left: 82%; animation-duration: 17s; animation-delay: 3s;"></div>
+<div class="ambient-bubble w-4 h-4 bg-red-300/40 blur-[1px]" style="left: 42%; animation-duration: 12s; animation-delay: 5s;"></div>
+<div class="ambient-bubble w-8 h-8 bg-yellow-400/35 blur-[2px]" style="left: 68%; animation-duration: 15s; animation-delay: 2s;"></div>
+</div>
+<!-- Floating Falling Fries & Beverage Items (Warm Yellow & Red Emojis Snow effect) -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<span class="snowflake-item text-xl" style="left: 7%; animation-duration: 9.5s;">🍟</span>
+<span class="snowflake-item text-lg" style="left: 19%; animation-duration: 11.2s;">🥤</span>
+<span class="snowflake-item text-2xl" style="left: 32%; animation-duration: 10s;">🧀</span>
+<span class="snowflake-item text-base" style="left: 48%; animation-duration: 8.8s;">🥔</span>
+<span class="snowflake-item text-xl" style="left: 63%; animation-duration: 12.5s;">🧂</span>
+<span class="snowflake-item text-2xl" style="left: 77%; animation-duration: 9.6s;">🧋</span>
+<span class="snowflake-item text-lg" style="left: 89%; animation-duration: 13s;">🍟</span>
+<span class="snowflake-item text-xl" style="left: 14%; animation-duration: 10.8s;">🥫</span>
+<span class="snowflake-item text-2xl" style="left: 83%; animation-duration: 11.5s;">🧀</span>
+<span class="snowflake-item text-lg" style="left: 54%; animation-duration: 9.1s;">🍟</span>
+<span class="snowflake-item text-xl" style="left: 94%; animation-duration: 8.5s;">🥤</span>
+<span class="snowflake-item text-lg" style="left: 27%; animation-duration: 12s;">🧂</span>
+</div>
+<!-- Main Link Hub Wrapper -->
+<main class="relative z-10 w-full min-h-screen flex flex-col items-center px-4 pb-safe p-2">
+<div class="w-full max-w-md flex flex-col items-center">
+<!-- Header with Mascot Integration and Brand Logo -->
+<div class="relative w-full pb-4 mb-4 flex flex-col items-center justify-center"><div class="absolute -top-1 left-2 sm:left-4 z-20 transition-transform duration-300 hover:scale-110 drop-shadow-[0_8px_16px_rgba(220,38,38,0.25)]"></div><div class="relative p-2 flex flex-col items-center w-full max-w-[260px] mx-auto cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"><img alt="DIAZI French Fries Co." class="w-56 sm:w-64 h-auto object-contain drop-shadow-sm transition-transform duration-300 hover:rotate-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIlVSFUM680_jK9qXJMyxpoy7QX-CLZTTK8CGjw_y2_zhenY33lV10hoyqCHdz_OOVUFZozQaXbG9QQo-r7VhOxABDDIZTRtZUfHCFpuq6lMao9ys8JcdthUw2fzFBpx7LlmLS1is9MKX5tQGa8j1F9ytqkXC_Dn36j6xebL_JluH29ujyrumJVh5_6EOj2TEbUBLUvk7uaRN2E_v351S8-Fa6G0LQonII-RvnYdjOwqDROtVi9qgaH5tYrS7vKVQxmq7d5ZO7k_SBqYo"></div><div class="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-red-600 text-yellow-200 border-2 border-yellow-400 shadow-[0_4px_12px_rgba(220,38,38,0.3)] anim-tag cursor-default select-none"><span class="material-symbols-outlined text-yellow-300 text-[18px] animate-bounce">local_fire_department</span><p class="font-headline italic text-sm sm:text-base font-extrabold uppercase tracking-wide text-yellow-200">Fries Make Life Better</p><span class="material-symbols-outlined text-yellow-300 text-[16px] animate-pulse" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span></div></div>
+<!-- Opening & Closing Hours Banner (Yellow & Red vibrant styling) -->
+<div class="w-full mb-5 flex justify-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border-2 border-amber-400 shadow-[0_4px_15px_rgba(245,158,11,0.25)] hover:border-red-500 hover:shadow-[0_6px_20px_rgba(245,158,11,0.35)] transition-all duration-300">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+</span>
+<span class="text-xs sm:text-sm font-bold text-brand-red-deep">
+          Open Daily: <span class="font-extrabold text-red-600">11:00 AM – 11:00 PM</span>
+</span>
+<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-600 text-yellow-200 shadow-sm uppercase tracking-wider flex items-center gap-1 border border-yellow-300 hover:scale-105 transition-transform">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-300 animate-pulse"></span> OPEN NOW
+        </span>
+</div>
+</div>
+<!-- Primary Action Link Buttons -->
+<div class="w-full flex flex-col gap-3.5 mb-7">
+<!-- Button 1 (Hero Accent): Explore Menu (Fiery Red to Crimson Gradient with Sunny Yellow Accents) -->
+<a class="group relative flex items-center justify-between w-full p-4 rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 text-white shadow-[0_8px_25px_rgba(220,38,38,0.45)] hover:shadow-[0_14px_32px_rgba(220,38,38,0.65)] hover:-translate-y-1 transition-all duration-200 active:scale-95 border-2 border-yellow-400 cta-shimmer-bg" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-full bg-yellow-400 text-red-700 border border-yellow-200 flex items-center justify-center shrink-0 shadow-md transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+<span class="material-symbols-outlined text-[24px] font-bold">restaurant_menu</span>
+</div>
+<div class="flex flex-col text-left min-w-0">
+<span class="font-bold text-base tracking-wide text-white drop-shadow-sm flex items-center gap-1.5">
+              Explore Menu
+              <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-yellow-300 text-red-700 border border-yellow-100 group-hover:animate-bounce">Hot</span>
+</span>
+<span class="text-xs text-yellow-100 truncate font-semibold">Loaded Fries, Crispy Bites &amp; Shakes</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-yellow-400 text-red-700 border border-yellow-200 flex items-center justify-center shrink-0 group-hover:translate-x-1.5 group-hover:bg-white group-hover:text-red-600 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+</a>
+<!-- Button 2: Follow on Instagram (Warm Cream Card with Red Borders and Accents) -->
+<a class="group relative flex items-center justify-between w-full p-4 rounded-2xl bg-white hover:bg-yellow-50 text-brand-red-deep shadow-[0_4px_16px_rgba(220,38,38,0.12)] hover:shadow-[0_10px_24px_rgba(220,38,38,0.22)] hover:-translate-y-1 transition-all duration-200 active:scale-95 border-2 border-red-500" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-full bg-red-100 border-2 border-red-500 flex items-center justify-center shrink-0 text-red-600 shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+<span class="material-symbols-outlined text-[24px]">photo_camera</span>
+</div>
+<div class="flex flex-col text-left min-w-0">
+<span class="font-bold text-base tracking-wide text-red-700 group-hover:text-red-600 transition-colors">Follow on Instagram</span>
+<span class="text-xs text-red-900/80 truncate font-medium">@diazifries • Daily drools, dips &amp; reels</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-yellow-400 text-red-700 border border-red-400 flex items-center justify-center shrink-0 group-hover:translate-x-1.5 group-hover:bg-red-600 group-hover:text-yellow-200 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+</a>
+<!-- Button 3: Google Review (Warm Cream Card with Glowing Red Border & Gold Stars) -->
+<a class="group relative flex items-center justify-between w-full p-4 rounded-2xl bg-white hover:bg-yellow-50 text-brand-red-deep shadow-[0_4px_16px_rgba(220,38,38,0.12)] hover:shadow-[0_10px_24px_rgba(220,38,38,0.22)] hover:-translate-y-1 transition-all duration-200 active:scale-95 border-2 border-red-500" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-full bg-yellow-100 border-2 border-amber-400 flex items-center justify-center shrink-0 text-amber-500 shadow-sm transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+<span class="material-symbols-outlined text-[24px]">grade</span>
+</div>
+<div class="flex flex-col text-left min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-base tracking-wide text-red-700 group-hover:text-red-600 transition-colors">Google Review</span>
+<span class="flex text-amber-500 text-xs">
+<span class="material-symbols-outlined text-[15px] star-shimmer" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[15px] star-shimmer" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[15px] star-shimmer" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[15px] star-shimmer" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[15px] star-shimmer" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</span>
+</div>
+<span class="text-xs text-red-900/80 truncate font-medium">Rate your crunch &amp; show some love!</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-yellow-400 text-red-700 border border-red-400 flex items-center justify-center shrink-0 group-hover:translate-x-1.5 group-hover:bg-red-600 group-hover:text-yellow-200 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+</a>
+</div>
+<!-- DIAZI Specialties Section (2x2 Grid) -->
+<div class="w-full mb-7">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-red-600 text-[22px] animate-pulse">local_fire_department</span>
+<h2 class="font-headline font-extrabold text-lg text-red-700 tracking-tight">Fry Specialties</h2>
+</div>
+<span class="text-[11px] font-extrabold tracking-wider uppercase text-red-700 bg-yellow-300 border-2 border-red-500 px-3 py-0.5 rounded-full shadow-sm hover:scale-105 transition-transform cursor-default">
+          Must-Try
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-3 w-full">
+<!-- Specialty 1: Peri Peri Loaded Fries -->
+<div class="group p-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border-2 border-red-400 shadow-[0_4px_14px_rgba(220,38,38,0.14)] flex flex-col justify-between hover:border-red-600 hover:shadow-[0_10px_22px_rgba(220,38,38,0.25)] hover:-translate-y-1 transition-all duration-200 active:scale-95 anim-card-1 cursor-pointer">
+<div class="flex items-start justify-between mb-2">
+<span class="text-2xl p-1.5 bg-yellow-100 rounded-xl border border-yellow-300 shadow-inner inline-block transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6">🍟</span>
+<span class="text-xs font-black text-yellow-200 px-2 py-0.5 rounded-full bg-red-600 shadow border border-yellow-300 transition-transform duration-200 group-hover:scale-110 group-hover:bg-red-700">₹160</span>
+</div>
+<div>
+<div class="flex items-center gap-1 mb-0.5">
+<h3 class="font-headline font-bold text-sm text-red-700 leading-snug group-hover:text-red-600 transition-colors">Peri Peri Loaded</h3>
+</div>
+<p class="text-[12px] text-red-900/80 mt-0.5 line-clamp-2 font-medium">Crispy golden fries tossed in fiery peri-peri spice &amp; cheese sauce.</p>
+</div>
+</div>
+<!-- Specialty 2: Monster Cheese Fries -->
+<div class="group p-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border-2 border-red-400 shadow-[0_4px_14px_rgba(220,38,38,0.14)] flex flex-col justify-between hover:border-red-600 hover:shadow-[0_10px_22px_rgba(220,38,38,0.25)] hover:-translate-y-1 transition-all duration-200 active:scale-95 anim-card-2 cursor-pointer">
+<div class="flex items-start justify-between mb-2">
+<span class="text-2xl p-1.5 bg-yellow-100 rounded-xl border border-yellow-300 shadow-inner inline-block transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6">🧀</span>
+<span class="text-xs font-black text-yellow-200 px-2 py-0.5 rounded-full bg-red-600 shadow border border-yellow-300 transition-transform duration-200 group-hover:scale-110 group-hover:bg-red-700">₹190</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm text-red-700 leading-snug group-hover:text-red-600 transition-colors">Monster Cheese</h3>
+<p class="text-[12px] text-red-900/80 mt-0.5 line-clamp-2 font-medium">Double melted cheddar, jalapeño slices &amp; signature crunch dip.</p>
+</div>
+</div>
+<!-- Specialty 3: Belgian Truffle Fries -->
+<div class="group p-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border-2 border-red-400 shadow-[0_4px_14px_rgba(220,38,38,0.14)] flex flex-col justify-between hover:border-red-600 hover:shadow-[0_10px_22px_rgba(220,38,38,0.25)] hover:-translate-y-1 transition-all duration-200 active:scale-95 anim-card-3 cursor-pointer">
+<div class="flex items-start justify-between mb-2">
+<span class="text-2xl p-1.5 bg-yellow-100 rounded-xl border border-yellow-300 shadow-inner inline-block transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6">✨</span>
+<span class="text-xs font-black text-yellow-200 px-2 py-0.5 rounded-full bg-red-600 shadow border border-yellow-300 transition-transform duration-200 group-hover:scale-110 group-hover:bg-red-700">₹220</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm text-red-700 leading-snug group-hover:text-red-600 transition-colors">Belgian Truffle</h3>
+<p class="text-[12px] text-red-900/80 mt-0.5 line-clamp-2 font-medium">Hand-cut fries infused with aromatic truffle oil &amp; parmesan.</p>
+</div>
+</div>
+<!-- Specialty 4: Thick Oreo Shake -->
+<div class="group p-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border-2 border-red-400 shadow-[0_4px_14px_rgba(220,38,38,0.14)] flex flex-col justify-between hover:border-red-600 hover:shadow-[0_10px_22px_rgba(220,38,38,0.25)] hover:-translate-y-1 transition-all duration-200 active:scale-95 anim-card-4 cursor-pointer">
+<div class="flex items-start justify-between mb-2">
+<span class="text-2xl p-1.5 bg-yellow-100 rounded-xl border border-yellow-300 shadow-inner inline-block transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6">🧋</span>
+<span class="text-xs font-black text-yellow-200 px-2 py-0.5 rounded-full bg-red-600 shadow border border-yellow-300 transition-transform duration-200 group-hover:scale-110 group-hover:bg-red-700">₹140</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm text-red-700 leading-snug group-hover:text-red-600 transition-colors">Thick Oreo Shake</h3>
+<p class="text-[12px] text-red-900/80 mt-0.5 line-clamp-2 font-medium">Refreshing icy fizz or rich artisan shake topped with cookie crumble.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Minimal Table Tag & Footer (All Warm Red & Yellow, No Black) -->
+<footer class="w-full flex flex-col items-center justify-center pb-6 text-center">
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 text-red-700 text-[12px] font-bold border-2 border-red-400 shadow-sm hover:border-red-600 transition-all hover:scale-105 cursor-default">
+<span class="material-symbols-outlined text-[15px] text-red-600">qr_code_scanner</span>
+<span class="">Scanned at Table • DIAZI French Fries Co. © 2026</span>
+</div>
+</footer>
+</div>
+</main>
+<!-- Mascot with Floating Bob & Cheerful Micro-Interactions -->
+<div class="fixed bottom-4 left-3 z-30 flex flex-col items-start pointer-events-none mascot-float">
+<div class="pointer-events-auto mb-1 ml-4 px-2.5 py-1 rounded-full bg-white/95 text-red-700 text-[11px] font-extrabold border-2 border-red-500 shadow-md flex items-center gap-1 active:scale-90 transition-transform duration-150 cursor-pointer hover:bg-yellow-100">
+<span class="text-xs">🍟</span>
+<span class="">Happy Crunching!</span>
+</div>
+<div class="pointer-events-auto relative cursor-pointer filter drop-shadow-[0_8px_16px_rgba(220,38,38,0.25)] transition-transform duration-200 hover:scale-110 active:scale-95 active:-rotate-6" title="Hi, I'm Potato Chef!">
+<img alt="Potato Chef Mascot" class="w-20 h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO8ujPJ1nbQe9dWKWhNMMJo378M9HRNsTvI3vBVVLHJV4CnjOjsRp7V6vS99qXSe3ZG3JTP5-olk1HplNNpsMpDRd9d7j2vCiz--9VhQqXR9oZbDL-Yenmz5MnfO4IV6ztuF4aG8iCp_i4UP7zQerj3rwy15IBvsfU49vo2235IHrWQgMSCUlU_kCkkOBO7JulYg0qV-THTTPIrTtKL1ZcztEfn50jv40AFI_bQ13czWZeRKVliGR4Ktk3Ph9zMivgQs8">
+</div>
+</div>
+
+
+</body></html>
