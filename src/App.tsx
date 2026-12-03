@@ -46,11 +46,12 @@ export default function App() {
   const [outlets, setOutlets] = useState(getStoredOutlets);
   const [adminSettings, setAdminSettings] = useState(getStoredAdminSettings);
 
-  // Sync with server on mount and poll periodically so every user sees live updates across the whole page
+  // Sync with server once on mount for instant, flicker-free loading and stable text rendering
   useEffect(() => {
+    let isMounted = true;
     const syncFromServer = async () => {
       const data = await fetchAllAdminDataFromServer();
-      if (data) {
+      if (isMounted && data) {
         if (data.menuItems) setMenuItems(data.menuItems);
         if (data.frySizes) setFrySizes(data.frySizes);
         if (data.fryFlavours) setFryFlavours(data.fryFlavours);
@@ -61,8 +62,9 @@ export default function App() {
       }
     };
     syncFromServer();
-    const interval = setInterval(syncFromServer, 4000);
-    return () => clearInterval(interval);
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Category & Filter state inside Menu
