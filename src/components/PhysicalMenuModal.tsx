@@ -33,8 +33,10 @@ export const PhysicalMenuModal: React.FC<PhysicalMenuModalProps> = ({ isOpen, on
         {/* Image Container with Scroll/Zoom */}
         <div className="flex-1 overflow-auto p-2 bg-[#FFF5DC] flex items-center justify-center">
           <img
-            src="/assets/aistudio/image_89c259d6.png"
+            src="/assets/aistudio/diazi-menu-card.webp"
             alt="Dwazi French Fries Co. Menu Card"
+            width={427}
+            height={835}
             className="max-w-full h-auto object-contain rounded-lg shadow-md border border-[#D99B8D]"
           />
         </div>

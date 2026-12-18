@@ -25,23 +25,62 @@
       }, true);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://*.unsplash.com blob:; connect-src 'self' https://* ws://localhost:* ws://127.0.0.1:*;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://*.unsplash.com blob:; connect-src 'self' https://* ws://localhost:* ws://127.0.0.1:*;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta name="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <link rel="icon" type="image/webp" href="/assets/aistudio/diazi-mascot.webp" />
     <title>Diazi French Fries Co.</title>
     <meta name="description" content="Mobile QR landing page for Diazi French Fries Co. featuring MacD-style 3-step fries customization, speciality toasties, fully loaded fries, and cold coffee & frappes." />
     <meta property="og:title" content="Diazi French Fries Co." />
     <meta property="og:description" content="Mobile QR landing page for Diazi French Fries Co. featuring MacD-style 3-step fries customization, speciality toasties, fully loaded fries, and cold coffee & frappes." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/aistudio/diazi-logo.webp" as="image" type="image/webp" fetchpriority="high">
+    <style>
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Epilogue';
+        font-style: normal;
+        font-weight: 600 800;
+        font-display: swap;
+        src: url('/fonts/epilogue-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Fallback';
+        src: local('Arial'), local('Helvetica Neue'), local('Roboto'), sans-serif;
+        size-adjust: 100%;
+        ascent-override: 98%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #FDF6E4;
+        background-image: radial-gradient(circle at 50% 30%, #FFFDF8 0%, #FDF6E4 60%, #F4E6C6 100%);
+        color: #38221D;
+        font-family: 'Plus Jakarta Sans', 'Plus Jakarta Fallback', system-ui, -apple-system, sans-serif;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:440px;margin:24px auto;padding:20px;text-align:center;font-family:system-ui,sans-serif;color:#38221D;">
+        <img src="/assets/aistudio/diazi-logo.webp" alt="Dwazi French Fries Co." width="256" height="111" style="margin:0 auto 12px;display:block;" />
+        <p style="font-size:13px;font-weight:600;margin-bottom:16px;">Open Daily · 11:00 AM – 11:00 PM</p>
+        <a href="/assets/aistudio/diazi-menu-card.webp" style="display:block;padding:14px 18px;margin-bottom:10px;border-radius:14px;background:#D9231E;color:#fff;font-weight:700;text-decoration:none;">View Official Menu Card</a>
+        <a href="https://wa.me/?text=Hi%20Dwazi%20French%20Fries%20Co.,%20I%20have%20an%20inquiry%20regarding%20the%20menu" target="_blank" rel="noopener noreferrer" style="display:block;padding:12px 16px;margin-bottom:10px;border-radius:14px;background:#FFFCF5;border:1px solid #D99B8D;color:#38221D;font-weight:700;text-decoration:none;">Chat on WhatsApp</a>
+        <a href="https://www.instagram.com/diazifries/" target="_blank" rel="noopener noreferrer" style="display:block;padding:12px 16px;border-radius:14px;background:#FFFCF5;border:1px solid #D99B8D;color:#38221D;font-weight:700;text-decoration:none;">Follow @diazifries on Instagram</a>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

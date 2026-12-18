@@ -68,12 +68,13 @@ export function getStoredMenuItems(): MenuItem[] {
       if (Array.isArray(parsed) && parsed.length > 0) {
         return parsed.map((item) => {
           const defaultMatch = OTHER_MENU_ITEMS.find((d) => d.id === item.id);
+          const hasLegacyAsset = typeof item.image === "string" && item.image.includes("regenerated_image_1793038664367");
           return {
             ...item,
             isPopular: typeof item.isPopular === "boolean" ? item.isPopular : (defaultMatch?.isPopular ?? false),
-            image: item.image && item.image.trim().length > 5
+            image: !hasLegacyAsset && item.image && item.image.trim().length > 5
               ? item.image
-              : (FALLBACK_IMAGES[item.category] || FALLBACK_IMAGES.default),
+              : (defaultMatch?.image || FALLBACK_IMAGES[item.category] || FALLBACK_IMAGES.default),
           };
         });
       }
@@ -225,8 +226,9 @@ export async function syncAllAdminDataToServer() {
 
 export async function fetchAllAdminDataFromServer(): Promise<any | null> {
   try {
-    const res = await fetch("/api/admin/data");
-    if (res.ok) {
+    const res = await fetch("/api/admin/data", { headers: { Accept: "application/json" } });
+    const contentType = res.headers.get("content-type") || "";
+    if (res.ok && contentType.includes("application/json")) {
       const data = await res.json();
       if (data && Object.keys(data).length > 0 && data.menuVersion === MENU_VERSION) {
         if (data.menuItems) localStorage.setItem(KEYS.MENU_ITEMS, JSON.stringify(data.menuItems));
@@ -239,8 +241,8 @@ export async function fetchAllAdminDataFromServer(): Promise<any | null> {
         return data;
       }
     }
-  } catch (e) {
-    console.warn("Failed to fetch admin data from server", e);
+  } catch {
+    // Fallback gracefully to bundled/local menu data
   }
   return null;
 }

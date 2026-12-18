@@ -56,12 +56,14 @@ export const MenuView: React.FC<MenuViewProps> = ({
             <span className="hidden min-[380px]:inline">Back</span>
           </button>
 
-          {/* Brand Logo in PNG form */}
+          {/* Brand Logo in WebP form */}
           <div className="flex items-center gap-2 cursor-pointer touch-manipulation" onClick={onBackToHub}>
             <img
-              src="/assets/aistudio/upscalemedia-transformed_8b0c9d10.png"
+              src="/assets/aistudio/diazi-logo.webp"
               alt="Dwazi French fries co."
-              className="h-8 sm:h-9 w-auto object-contain"
+              width={720}
+              height={313}
+              className="h-8 sm:h-9 aspect-[720/313] w-auto object-contain"
               decoding="async"
             />
           </div>

@@ -285,6 +285,8 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({ item, onAdd, isAdded }) => 
           <img
             src={item.image}
             alt={item.name}
+            width={360}
+            height={240}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
             loading="lazy"
             decoding="async"

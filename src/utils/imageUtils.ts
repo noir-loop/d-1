@@ -1,12 +1,12 @@
 // Category-based rock-solid fallback images for DIAZI menu items
 export const FALLBACK_IMAGES: Record<string, string> = {
-  "fries-loaded": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80",
-  "fries-custom": "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=600&q=80",
-  toasties: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
-  coffee: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80",
+  "fries-loaded": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fm=webp&fit=crop&w=360&q=75",
+  "fries-custom": "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fm=webp&fit=crop&w=360&q=75",
+  toasties: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fm=webp&fit=crop&w=360&q=75",
+  coffee: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fm=webp&fit=crop&w=360&q=75",
   flavour: "https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=400&q=80",
   sauce: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=400&q=80",
-  default: "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80",
+  default: "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fm=webp&fit=crop&w=360&q=75",
 };
 
 /**

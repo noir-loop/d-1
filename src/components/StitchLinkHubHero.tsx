@@ -39,7 +39,7 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
     <div className="w-full max-w-md sm:max-w-lg mx-auto flex flex-col items-center">
       {/* 1. HERO SECTION: Brand Logo as the True Hero */}
       <section className="w-full flex flex-col items-center text-center pt-3 sm:pt-5 pb-3">
-        {/* Prominent Dwazi Logo with generous breathing space */}
+        {/* Prominent Dwazi Logo with generous breathing space & locked aspect ratio */}
         <div
           onClick={onExploreMenu}
           className="relative cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-95 touch-manipulation flex flex-col items-center"
@@ -47,13 +47,17 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
         >
           <img
             alt="Dwazi French fries co."
-            className="w-64 sm:w-80 h-auto object-contain anim-logo-hover filter drop-shadow-[0_4px_16px_rgba(220,38,38,0.08)]"
-            decoding="async"
-            src="/assets/aistudio/upscalemedia-transformed_8b0c9d10.png"
+            width={720}
+            height={313}
+            className="w-64 sm:w-80 aspect-[720/313] h-auto object-contain anim-logo-hover filter drop-shadow-[0_4px_16px_rgba(220,38,38,0.08)]"
+            decoding="sync"
+            loading="eager"
+            fetchPriority="high"
+            src="/assets/aistudio/diazi-logo.webp"
           />
         </div>
 
-        {/* Beautiful 3D Fries Mascot below Logo */}
+        {/* Beautiful 3D Fries Mascot below Logo with locked dimensions */}
         <div className="relative mt-3 mb-2 flex items-center justify-center">
           <div
             onClick={onExploreMenu}
@@ -62,9 +66,13 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
           >
             <img
               alt="Dwazi 3D Potato Chef Mascot"
-              className="w-28 sm:w-32 h-auto object-contain filter drop-shadow-[0_8px_20px_rgba(56,34,29,0.12)] transition-transform duration-300 group-hover:rotate-1"
+              width={280}
+              height={266}
+              className="w-28 sm:w-32 aspect-[280/266] h-auto object-contain filter drop-shadow-[0_8px_20px_rgba(56,34,29,0.12)] transition-transform duration-300 group-hover:rotate-1"
               decoding="async"
-              src="/assets/aistudio/Screenshot_2026-11-12_225354-removebg-preview_b7abf1d0.png"
+              loading="eager"
+              fetchPriority="high"
+              src="/assets/aistudio/diazi-mascot.webp"
             />
           </div>
         </div>
@@ -83,11 +91,17 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
         {/* Primary Action 1: Explore Menu (Deep Dwazi Red #DC2626) */}
         <button
           onClick={onExploreMenu}
+          onMouseEnter={() => { void import("./MenuView"); }}
+          onTouchStart={() => { void import("./MenuView"); }}
           className="group relative flex items-center justify-between w-full p-4 sm:p-4.5 rounded-2xl glass-red-card text-white cursor-pointer text-left touch-manipulation"
         >
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-full glass-badge-icon text-[#38221D] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-              <span className="material-symbols-outlined text-[20px] font-bold">restaurant_menu</span>
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                <path d="M7 2v20" />
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+              </svg>
             </div>
             <div className="flex flex-col text-left min-w-0">
               <span className="font-bold text-sm sm:text-base tracking-wide text-white leading-tight">
@@ -99,7 +113,10 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
             </div>
           </div>
           <div className="w-8 h-8 rounded-full glass-badge-icon text-[#DC2626] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-[3px]">
-            <span className="material-symbols-outlined text-[16px] font-bold">arrow_forward</span>
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
           </div>
         </button>
 
@@ -142,7 +159,10 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
             </div>
           </div>
           <div className="w-8 h-8 rounded-full glass-badge-icon text-[#38221D] flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-[#DC2626] group-hover:text-white group-hover:translate-x-[3px]">
-            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
           </div>
         </a>
       </section>
@@ -260,7 +280,9 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
             className="text-[11px] font-bold text-[#DC2626] hover:text-[#B91C1C] transition-colors flex items-center gap-0.5 cursor-pointer"
           >
             <span>Full Menu</span>
-            <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
           </button>
         </div>
 
@@ -285,9 +307,12 @@ export const StitchLinkHubHero: React.FC<StitchLinkHubHeroProps> = ({
                     <img
                       src={item.image}
                       alt={item.name}
+                      width={168}
+                      height={104}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                       decoding="async"
+                      fetchPriority="low"
                       onError={(e) => handleImgError(e, item.category)}
                     />
                     {item.isPopular ? (

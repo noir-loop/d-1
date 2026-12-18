@@ -145,8 +145,10 @@ export const MascotChatModal: React.FC<MascotChatModalProps> = ({
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-11 flex items-center justify-center flex-shrink-0">
               <img
-                src="/assets/aistudio/Screenshot_2026-11-12_225354-removebg-preview_b7abf1d0.png"
+                src="/assets/aistudio/diazi-mascot.webp"
                 alt="Chef Spud"
+                width={280}
+                height={266}
                 className="w-full h-full object-contain"
               />
             </div>
@@ -200,8 +202,10 @@ export const MascotChatModal: React.FC<MascotChatModalProps> = ({
                 {msg.sender === "bot" && (
                   <div className="w-7 h-9 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <img
-                      src="/assets/aistudio/Screenshot_2026-11-12_225354-removebg-preview_b7abf1d0.png"
+                      src="/assets/aistudio/diazi-mascot.webp"
                       alt="Chef Spud Avatar"
+                      width={280}
+                      height={266}
                       className="w-full h-full object-contain"
                     />
                   </div>

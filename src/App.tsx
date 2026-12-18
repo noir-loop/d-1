@@ -1,18 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { MotionBackground } from "./components/MotionBackground";
 import { StitchLinkHubHero } from "./components/StitchLinkHubHero";
-import { MenuView } from "./components/MenuView";
 import { CowboyPotatoAssistant } from "./components/CowboyPotatoAssistant";
-import { MascotChatModal } from "./components/MascotChatModal";
 import { MenuCategoryType } from "./components/CategoryTabs";
-import { FriesCustomizerModal } from "./components/FriesCustomizerModal";
-import { CounterOrderSlipDrawer } from "./components/CounterOrderSlipDrawer";
-import { PhysicalMenuModal } from "./components/PhysicalMenuModal";
-import { OutletsModal } from "./components/OutletsModal";
-import { AdminPanelModal } from "./components/AdminPanelModal";
-import { OrderPlacedOverlay } from "./components/OrderPlacedOverlay";
 import { CartItem, CustomFryOrder, MenuItem } from "./data/menuData";
-import { Receipt, BookOpen, Lock } from "lucide-react";
+import { Receipt, BookOpen, Lock, QrCode } from "lucide-react";
+
+const MenuView = lazy(() => import("./components/MenuView").then((m) => ({ default: m.MenuView })));
+const MascotChatModal = lazy(() => import("./components/MascotChatModal").then((m) => ({ default: m.MascotChatModal })));
+const FriesCustomizerModal = lazy(() => import("./components/FriesCustomizerModal").then((m) => ({ default: m.FriesCustomizerModal })));
+const CounterOrderSlipDrawer = lazy(() => import("./components/CounterOrderSlipDrawer").then((m) => ({ default: m.CounterOrderSlipDrawer })));
+const PhysicalMenuModal = lazy(() => import("./components/PhysicalMenuModal").then((m) => ({ default: m.PhysicalMenuModal })));
+const OutletsModal = lazy(() => import("./components/OutletsModal").then((m) => ({ default: m.OutletsModal })));
+const AdminPanelModal = lazy(() => import("./components/AdminPanelModal").then((m) => ({ default: m.AdminPanelModal })));
+const OrderPlacedOverlay = lazy(() => import("./components/OrderPlacedOverlay").then((m) => ({ default: m.OrderPlacedOverlay })));
 import {
   getStoredMenuItems,
   saveStoredMenuItems,
@@ -322,7 +323,7 @@ export default function App() {
       {/* 2. Main View Mode: Landing Page or Guided Menu */}
       {viewMode === "landing" ? (
         /* LANDING PAGE (Unified Café Brand Experience) */
-        <main className="relative z-10 w-full flex-1 flex flex-col items-center px-4 sm:px-6 pt-2 sm:pt-4 pb-14 animate-fadeIn">
+        <main className="relative z-10 w-full flex-1 flex flex-col items-center px-4 sm:px-6 pt-2 sm:pt-4 pb-14">
           {/* Hero & Brand Storefront Section */}
           <StitchLinkHubHero
             onExploreMenu={handleExploreMenu}
@@ -336,7 +337,7 @@ export default function App() {
           {/* Minimal Elegant Café Footer */}
           <footer className="w-full flex flex-col items-center justify-center pt-5 pb-3 text-center space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFCF5] text-[#38221D]/80 text-[11px] font-medium border border-[#D99B8D]/60 shadow-2xs">
-              <span className="material-symbols-outlined text-[14px] text-[#DC2626]">qr_code_scanner</span>
+              <QrCode className="w-3.5 h-3.5 text-[#DC2626] shrink-0" aria-hidden="true" />
               <span>Scanned at Table • Dwazi French Fries Co. © 2026</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-semibold text-[#38221D]/80">
@@ -379,27 +380,35 @@ export default function App() {
         </main>
       ) : (
         /* GUIDED MENU EXPERIENCE (Fries Step-by-Step, Categories & Other Items) */
-        <MenuView
-          onBackToHub={() => {
-            setViewMode("landing");
-            setIsSlipOpen(false);
-          }}
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          vegOnly={vegOnly}
-          onToggleVegOnly={() => setVegOnly(!vegOnly)}
-          filteredMenuItems={filteredMenuItems}
-          frySizes={frySizes}
-          onOpenFryBuilder={handleOpenFryBuilder}
-          onAddToSlip={handleAddMenuItemToSlip}
-          onOpenMascotChat={() => setIsMascotChatOpen(true)}
-          onOpenPhysicalMenu={() => setIsPhysicalMenuOpen(true)}
-          onOpenSlip={() => setIsSlipOpen(true)}
-          slipTotalCount={slipTotalCount}
-          slipTotalAmount={slipTotalAmount}
-        />
+        <Suspense
+          fallback={
+            <div className="w-full max-w-4xl mx-auto px-4 pt-6 flex flex-col items-center justify-center min-h-[50vh]">
+              <div className="w-10 h-10 rounded-full border-3 border-[#D99B8D]/40 border-t-[#DC2626] animate-spin" />
+            </div>
+          }
+        >
+          <MenuView
+            onBackToHub={() => {
+              setViewMode("landing");
+              setIsSlipOpen(false);
+            }}
+            activeCategory={activeCategory}
+            onSelectCategory={setActiveCategory}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            vegOnly={vegOnly}
+            onToggleVegOnly={() => setVegOnly(!vegOnly)}
+            filteredMenuItems={filteredMenuItems}
+            frySizes={frySizes}
+            onOpenFryBuilder={handleOpenFryBuilder}
+            onAddToSlip={handleAddMenuItemToSlip}
+            onOpenMascotChat={() => setIsMascotChatOpen(true)}
+            onOpenPhysicalMenu={() => setIsPhysicalMenuOpen(true)}
+            onOpenSlip={() => setIsSlipOpen(true)}
+            slipTotalCount={slipTotalCount}
+            slipTotalAmount={slipTotalAmount}
+          />
+        </Suspense>
       )}
 
       {/* 3. Potato Chef Mascot with Floating Bob */}
@@ -436,84 +445,91 @@ export default function App() {
         </div>
       )}
 
-      {/* Modals */}
-      {/* 1. MacD-Style 3-Step Fries Customizer */}
-      <FriesCustomizerModal
-        isOpen={isFryBuilderOpen}
-        onClose={() => setIsFryBuilderOpen(false)}
-        onSaveToCounterSlip={handleAddCustomFryToSlip}
-        frySizes={frySizes}
-        fryFlavours={fryFlavours}
-        frySauces={frySauces}
-        initialConfig={fryBuilderConfig}
-      />
+      {/* Lazy-Loaded Modals (excluded from initial landing bundle) */}
+      <Suspense fallback={null}>
+        {isFryBuilderOpen && (
+          <FriesCustomizerModal
+            isOpen={isFryBuilderOpen}
+            onClose={() => setIsFryBuilderOpen(false)}
+            onSaveToCounterSlip={handleAddCustomFryToSlip}
+            frySizes={frySizes}
+            fryFlavours={fryFlavours}
+            frySauces={frySauces}
+            initialConfig={fryBuilderConfig}
+          />
+        )}
 
-      {/* 2. Potato Chef AI Chatbot Modal */}
-      <MascotChatModal
-        isOpen={isMascotChatOpen}
-        onClose={() => setIsMascotChatOpen(false)}
-        onOpenFryBuilderWithConfig={handleOpenFryBuilder}
-        onAddToSlip={handleAddMenuItemToSlip}
-      />
+        {isMascotChatOpen && (
+          <MascotChatModal
+            isOpen={isMascotChatOpen}
+            onClose={() => setIsMascotChatOpen(false)}
+            onOpenFryBuilderWithConfig={handleOpenFryBuilder}
+            onAddToSlip={handleAddMenuItemToSlip}
+          />
+        )}
 
-      {/* 3. Physical Menu Card Viewer Modal */}
-      <PhysicalMenuModal
-        isOpen={isPhysicalMenuOpen}
-        onClose={() => setIsPhysicalMenuOpen(false)}
-      />
+        {isPhysicalMenuOpen && (
+          <PhysicalMenuModal
+            isOpen={isPhysicalMenuOpen}
+            onClose={() => setIsPhysicalMenuOpen(false)}
+          />
+        )}
 
-      {/* 4. Counter Order Slip Drawer */}
-      <CounterOrderSlipDrawer
-        isOpen={isSlipOpen}
-        onClose={() => setIsSlipOpen(false)}
-        items={slipItems}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
-        onClearSlip={handleClearSlip}
-        onQuickAdd={handleQuickAdd}
-        onConfirmSlip={handleConfirmSlip}
-      />
+        {isSlipOpen && (
+          <CounterOrderSlipDrawer
+            isOpen={isSlipOpen}
+            onClose={() => setIsSlipOpen(false)}
+            items={slipItems}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onClearSlip={handleClearSlip}
+            onQuickAdd={handleQuickAdd}
+            onConfirmSlip={handleConfirmSlip}
+          />
+        )}
 
-      {/* 5. Customer Outlets Modal */}
-      <OutletsModal
-        isOpen={isOutletsOpen}
-        onClose={() => setIsOutletsOpen(false)}
-        outlets={outlets}
-        onOpenAdmin={() => setIsAdminOpen(true)}
-      />
+        {isOutletsOpen && (
+          <OutletsModal
+            isOpen={isOutletsOpen}
+            onClose={() => setIsOutletsOpen(false)}
+            outlets={outlets}
+            onOpenAdmin={() => setIsAdminOpen(true)}
+          />
+        )}
 
-      {/* 6. Admin Panel Owner Portal Modal */}
-      <AdminPanelModal
-        isOpen={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
-        menuItems={menuItems}
-        onSaveMenuItems={handleSaveMenuItems}
-        frySizes={frySizes}
-        onSaveFrySizes={handleSaveFrySizes}
-        fryFlavours={fryFlavours}
-        onSaveFryFlavours={handleSaveFryFlavours}
-        frySauces={frySauces}
-        onSaveFrySauces={handleSaveFrySauces}
-        storeHours={storeHours}
-        onSaveStoreHours={handleSaveStoreHours}
-        outlets={outlets}
-        onSaveOutlets={handleSaveOutlets}
-        adminSettings={adminSettings}
-        onSaveAdminSettings={handleSaveAdminSettings}
-        onResetDefaults={handleResetDefaults}
-      />
+        {isAdminOpen && (
+          <AdminPanelModal
+            isOpen={isAdminOpen}
+            onClose={() => setIsAdminOpen(false)}
+            menuItems={menuItems}
+            onSaveMenuItems={handleSaveMenuItems}
+            frySizes={frySizes}
+            onSaveFrySizes={handleSaveFrySizes}
+            fryFlavours={fryFlavours}
+            onSaveFryFlavours={handleSaveFryFlavours}
+            frySauces={frySauces}
+            onSaveFrySauces={handleSaveFrySauces}
+            storeHours={storeHours}
+            onSaveStoreHours={handleSaveStoreHours}
+            outlets={outlets}
+            onSaveOutlets={handleSaveOutlets}
+            adminSettings={adminSettings}
+            onSaveAdminSettings={handleSaveAdminSettings}
+            onResetDefaults={handleResetDefaults}
+          />
+        )}
 
-      {/* 7. Order Placed Mascot Celebration Animation Overlay */}
-      {confirmedOrderDetails && (
-        <OrderPlacedOverlay
-          isOpen={isOrderPlacedOpen}
-          onClose={() => setIsOrderPlacedOpen(false)}
-          items={confirmedOrderDetails.items}
-          totalAmount={confirmedOrderDetails.totalAmount}
-          tokenNumber={confirmedOrderDetails.tokenNumber}
-          onDone={handleDoneOrderPlaced}
-        />
-      )}
+        {confirmedOrderDetails && isOrderPlacedOpen && (
+          <OrderPlacedOverlay
+            isOpen={isOrderPlacedOpen}
+            onClose={() => setIsOrderPlacedOpen(false)}
+            items={confirmedOrderDetails.items}
+            totalAmount={confirmedOrderDetails.totalAmount}
+            tokenNumber={confirmedOrderDetails.tokenNumber}
+            onDone={handleDoneOrderPlaced}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

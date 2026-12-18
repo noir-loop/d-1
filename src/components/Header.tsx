@@ -17,9 +17,11 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-2">
           <div className="animate-subtle-hover transition-transform cursor-pointer">
             <img
-              src="/assets/aistudio/upscalemedia-transformed_8b0c9d10.png"
+              src="/assets/aistudio/diazi-logo.webp"
               alt="Dwazi French fries co. Logo"
-              className="h-9 sm:h-11 w-auto object-contain drop-shadow-sm"
+              width={720}
+              height={313}
+              className="h-9 sm:h-11 aspect-[720/313] w-auto object-contain drop-shadow-sm"
               onClick={onMenuClick}
             />
           </div>

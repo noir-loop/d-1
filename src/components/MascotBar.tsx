@@ -98,8 +98,10 @@ export const MascotBar: React.FC<MascotBarProps> = ({
           {/* Chef Mascot Avatar Image */}
           <div className="relative w-14 h-16 sm:w-16 sm:h-18 flex items-center justify-center flex-shrink-0 animate-potato-wobble">
             <img
-              src="/assets/aistudio/Screenshot_2026-11-12_225354-removebg-preview_b7abf1d0.png"
+              src="/assets/aistudio/diazi-mascot.webp"
               alt="Potato Chef Mascot"
+              width={280}
+              height={266}
               className="w-full h-full object-contain filter drop-shadow-md"
             />
           </div>

@@ -83,8 +83,10 @@ export const OrderPlacedOverlay: React.FC<OrderPlacedOverlayProps> = ({
           {/* Animated Chef Spud Mascot */}
           <div className="relative w-28 h-32 sm:w-32 sm:h-36 flex items-center justify-center anim-mascot-cheer">
             <img
-              src="/assets/aistudio/Screenshot_2026-11-12_225354-removebg-preview_b7abf1d0.png"
+              src="/assets/aistudio/diazi-mascot.webp"
               alt="Chef Spud Celebrating"
+              width={280}
+              height={266}
               className="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(56,34,29,0.18)]"
             />
           </div>

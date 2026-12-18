@@ -15,9 +15,12 @@ export const CowboyPotatoAssistant: React.FC<PotatoChefAssistantProps> = ({ onCl
       >
         <img
           alt="Potato Chef Mascot"
-          className="w-18 sm:w-22 h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          width={280}
+          height={266}
+          className="w-18 sm:w-22 aspect-[280/266] h-auto object-contain transition-transform duration-300 group-hover:scale-105"
           decoding="async"
-          src="/assets/aistudio/Screenshot_2026-11-12_225354-removebg-preview_b7abf1d0.png"
+          fetchPriority="low"
+          src="/assets/aistudio/diazi-mascot.webp"
         />
       </div>
     </div>
